@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #eef2fa;
+      --surface: #ffffff;
+      --text: #18243a;
+      --muted: #53627a;
+      --accent: #3459c8;
+      --chip: #e8edff;
+      --border: #d9e0ed;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #101725;
+      --surface: #1b2639;
+      --text: #f0f4ff;
+      --muted: #b2c0d8;
+      --accent: #a9bbff;
+      --chip: #2b3a60;
+      --border: #35435b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(100%, 420px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 18px 45px #101b3520;
+    }
+    .banner {
+      height: 112px;
+      background: linear-gradient(120deg, #304fbb, #7157c5);
+    }
+    .content { padding: 0 30px 30px; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin-top: -38px;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      background: #dbe4ff;
+      color: #2947a5;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    h1 { margin: 14px 0 2px; font-size: 30px; letter-spacing: -1px; }
+    .role { margin: 0; color: var(--muted); }
+    h2 { margin: 26px 0 10px; font-size: 16px; }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    li {
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    button {
+      width: 100%;
+      margin-top: 26px;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--chip); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <div class="banner" aria-hidden="true"></div>
+    <div class="content">
+      <div class="avatar" aria-hidden="true">JJ</div>
+      <h1 id="name">Jede Jagadeeswar</h1>
+      <p class="role">Python Developer</p>
+      <h2 id="skills">Technical Skills</h2>
+      <ul aria-labelledby="skills">
+        <li>Fronted:{HTML5,Css3,bootstrap,Javascript,React js}</li>
+        <li>Backend:{Django,DRF,Rest API}</li>
+        <li>Database:{Mysql}</li>
+        <li>Tools:{Postman,VScode,Git,Github}</li>
+        <li>Ai techonologies:{N8n,gen ai,llms}</li>
+      </ul>
+      <button id="theme-toggle" type="button" aria-pressed="false">Switch to dark mode</button>
+    </div>
+  </main>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.textContent = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    });
+  </script>
+</body>
+</html>
